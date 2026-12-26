@@ -1,0 +1,26 @@
+name: Descompactar jogo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  descompactar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar as 4 partes
+        run: |
+          set -e
+          for i in 1 2 3 4; do
+            test -f "sobreviver-parte$i.zip" || { echo "Falta a parte $i"; exit 1; }
+            unzip -o -q "sobreviver-parte$i.zip" -d /tmp/jogo
+          done
+          cp -r /tmp/jogo/morar/. .
+          rm sobreviver-parte*.zip
+      - name: Salvar no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Descompacta o jogo"
+          git push
