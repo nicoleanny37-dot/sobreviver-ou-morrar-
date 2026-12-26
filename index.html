@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sobreviver ou Morar</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<main id="app">
+ <section id="scene"><img id="img" alt=""><canvas id="fx" aria-hidden="true"></canvas><div class="vig"></div>
+  <header id="hud" hidden><div id="bars"></div><div class="top"><span id="clock"></span><button id="menu-btn">☰ Menu</button></div></header>
+  <div id="cap" role="status"></div><div id="toast" role="status"></div></section>
+ <section id="panel"><p id="who"></p><h2 id="title"></h2><div id="text"></div><div id="choices"></div></section>
+</main>
+<div id="title-screen">
+ <div class="bg"></div><div class="mist"></div>
+ <div class="brand"><h1>Sobreviver<br><small>ou</small><br>Morar</h1><p>O Colapso</p></div>
+ <nav id="menu"></nav><p id="found"></p>
+</div>
+<div id="intro" hidden role="button" tabindex="0"><p>“Quando tudo acabou, eles descobriram que permanecer vivo não era a mesma coisa que continuar vivendo.”</p><small>toque para embarcar</small></div>
+<div id="overlay" hidden role="dialog" aria-modal="true"><div class="sheet"><div class="head"><h2 id="ptitle"></h2><button id="close">Fechar ✕</button></div><nav id="tabs"></nav><div id="pbody"></div></div></div>
+<script src="js/data/core.js"></script><script src="js/engine.js"></script><script src="js/data/challenges.js"></script>
+<script src="js/data/act1.js"></script><script src="js/data/act2.js"></script><script src="js/data/act3.js"></script><script src="js/data/act4.js"></script><script src="js/data/banho.js"></script><script src="js/data/arcos.js"></script><script src="js/data/aulas.js"></script><script src="js/data/aulas2.js"></script>
+<script src="js/data/imagens.js"></script>
+<script src="js/audio.js"></script><script src="js/charts.js"></script><script src="js/ui.js"></script><script src="js/panels.js"></script><script src="js/banho.js"></script>
+<script>G.ui.settings();G.title();</script>
+</body></html>
